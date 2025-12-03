@@ -1,0 +1,68 @@
+================================================================================
+ARCHIVO: 01_INTRODUCCION_GENERAL.txt
+================================================================================
+
+🔮 PREDICTOR DE PRECIOS - TRANSFORMACIONES LINEALES
+===================================================
+
+DESCRIPCIÓN DEL PROYECTO
+-------------------------
+Sistema web para predicción de precios usando álgebra lineal y transformaciones 
+matriciales. Permite calcular el precio futuro de productos basándose en 
+variaciones porcentuales periódicas.
+
+TECNOLOGÍAS UTILIZADAS
+----------------------
+- HTML5 - Estructura semántica
+- CSS3 - Estilos modernos con variables CSS
+- JavaScript ES6+ - Lógica con clases y módulos
+- Chart.js - Visualización de gráficos
+- Font Awesome - Iconos
+- Google Fonts (Inter) - Tipografía
+
+ESTRUCTURA DEL PROYECTO
+------------------------
+prediccion-precios-web/
+│
+├── index.html                  # Página principal
+│
+├── css/
+│   ├── styles.css             # Estilos base y layout
+│   ├── components.css         # Componentes reutilizables
+│   └── animations.css         # Animaciones y efectos
+│
+└── js/
+    ├── main.js                # Inicializador de la app
+    ├── TransformacionLineal.js # Lógica matemática de matrices
+    ├── CalculadoraPeriodos.js  # Cálculo de períodos
+    ├── Producto.js            # Modelo de datos del producto
+    ├── Validador.js           # Validación de inputs
+    ├── Graficador.js          # Creación de gráficos
+    └── InterfazUI.js          # Manejo de la interfaz
+
+CARACTERÍSTICAS PRINCIPALES
+----------------------------
+✓ Interfaz moderna con diseño dark mode
+✓ Validación en tiempo real de datos
+✓ Cálculos matemáticos precisos
+✓ Visualización gráfica con Chart.js
+✓ Responsive para móviles y tablets
+✓ Modal de documentación interactivo
+✓ Notificaciones animadas
+✓ Código modular y reutilizable
+
+CONCEPTOS MATEMÁTICOS APLICADOS
+--------------------------------
+- Transformaciones Lineales: T(x) = Ax
+- Matriz de Transformación: A = (1 + r/100)
+- Potencia de Matriz: A^n
+- Crecimiento Compuesto: P_futuro = A^n × P_actual
+
+PÚBLICO OBJETIVO
+-----------------
+- Estudiantes de álgebra lineal
+- Desarrolladores aprendiendo JavaScript
+- Analistas financieros
+- Cualquier persona interesada en predicciones de precios
+
+================================================================================

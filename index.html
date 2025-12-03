@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 Predicción de Precios - Matrices 3x3</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">
+                <i class="fas fa-crystal-ball"></i> PREDICCIÓN DE PRECIOS
+            </h1>
+            <h2 class="header-subtitle">MATRICES 3×3 - TRANSFORMACIONES LINEALES</h2>
+            <p class="header-description">
+                ✨ Modelado Multi-factorial: Precio, Demanda y Costos ✨
+            </p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="panel-grid">
+            <div class="panel panel-left">
+                <div class="panel-header">
+                    <i class="fas fa-edit"></i>
+                    <h3>DATOS DEL PRODUCTO (Matriz 3×3)</h3>
+                </div>
+                <div class="panel-body">
+                    <form id="predictionForm" class="form">
+                        <!-- Nombre del Producto -->
+                        <div class="form-group">
+                            <label for="productName">
+                                <i class="fas fa-tag"></i> Nombre del Producto
+                            </label>
+                            <input type="text" id="productName" class="form-input" 
+                                   placeholder="Ej: iPhone 15 Pro" required>
+                        </div>
+
+                        <!-- VALORES ACTUALES -->
+                        <div class="form-section-title">
+                            <i class="fas fa-database"></i> Valores Actuales (Vector Inicial)
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="currentPrice">
+                                    <i class="fas fa-money-bill-wave"></i> Precio para el cliente (S/)
+                                </label>
+                                <input type="number" id="currentPrice" class="form-input" 
+                                       placeholder="3500.00" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currentDemand">
+                                    <i class="fas fa-users"></i> Demanda Actual (unidades)
+                                </label>
+                                <input type="number" id="currentDemand" class="form-input" 
+                                       placeholder="100" step="1" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currentCosts">
+                                    <i class="fas fa-box"></i> Costo de produccion (S/)
+                                </label>
+                                <input type="number" id="currentCosts" class="form-input" 
+                                       placeholder="2000.00" step="0.01" min="0" required>
+                            </div>
+                        </div>
+
+                        <!-- VARIACIONES (Diagonal de la Matriz) -->
+                        <div class="form-section-title">
+                            <i class="fas fa-chart-line"></i> Variaciones (%) - Diagonal de Matriz A
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="variationPrice">
+                                    <i class="fas fa-percentage"></i> Variación Precio (%)
+                                </label>
+                                <input type="number" id="variationPrice" class="form-input" 
+                                       placeholder="2.0" step="0.1" value="2.0" required>
+                                <small class="form-hint">A[1,1]</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="variationDemand">
+                                    <i class="fas fa-percentage"></i> Variación Demanda (%)
+                                </label>
+                                <input type="number" id="variationDemand" class="form-input" 
+                                       placeholder="1.5" step="0.1" value="1.5" required>
+                                <small class="form-hint">A[2,2]</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="variationCosts">
+                                    <i class="fas fa-percentage"></i> Variación Costos (%)
+                                </label>
+                                <input type="number" id="variationCosts" class="form-input" 
+                                       placeholder="1.0" step="0.1" value="1.0" required>
+                                <small class="form-hint">A[3,3]</small>
+                            </div>
+                        </div>
+
+                        <!-- Tipo de Variación -->
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Tipo de Variación</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="variationType" value="diaria" checked>
+                                    <span class="radio-custom radio-daily">
+                                        <i class="fas fa-calendar-day"></i> Diaria
+                                    </span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="variationType" value="semanal">
+                                    <span class="radio-custom radio-weekly">
+                                        <i class="fas fa-calendar-week"></i> Semanal
+                                    </span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="variationType" value="mensual">
+                                    <span class="radio-custom radio-monthly">
+                                        <i class="fas fa-calendar-alt"></i> Mensual
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Período de Predicción -->
+                        <div class="form-group">
+                            <label for="predictionPeriod">
+                                <i class="fas fa-bullseye"></i> Período de Predicción
+                            </label>
+                            <select id="predictionPeriod" class="form-select">
+                                <option value="1 día">1 día</option>
+                                <option value="1 semana" selected>1 semana</option>
+                                <option value="1 mes">1 mes</option>
+                                <option value="3 meses">3 meses</option>
+                                <option value="6 meses">6 meses</option>
+                                <option value="1 año">1 año</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel panel-right">
+                <div class="panel-header">
+                    <i class="fas fa-book"></i>
+                    <h3>FUNDAMENTO MATEMÁTICO (Matrices 3×3)</h3>
+                </div>
+                <div class="panel-body theory-content">
+                    <div class="theory-section">
+                        <h4><i class="fas fa-shapes"></i> Transformaciones con Matriz 3×3</h4>
+                        <p>Ahora modelamos 3 factores simultáneos: precio, demanda y costos.</p>
+                    </div>
+
+                    <div class="theory-section">
+                        <h4><i class="fas fa-calculator"></i> Matriz Diagonal de Transformación</h4>
+                        <div class="formula">
+                            A = [1+r₁    0      0  ]<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;[  0    1+r₂    0  ]<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;[  0      0    1+r₃]
+                        </div>
+                        <ul class="theory-list">
+                            <li>r₁ = variación del precio</li>
+                            <li>r₂ = variación de la demanda</li>
+                            <li>r₃ = variación de los costos</li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-section">
+                        <h4><i class="fas fa-superscript"></i> Vector de Estado</h4>
+                        <div class="formula">
+                            v = [precio, demanda, costos]ᵀ
+                        </div>
+                        <p>El vector representa el estado actual del producto en 3 dimensiones.</p>
+                    </div>
+
+                    <div class="theory-section">
+                        <h4><i class="fas fa-coins"></i> Aplicación</h4>
+                        <div class="formula">
+                            v_futuro = Aⁿ × v_actual
+                        </div>
+                        <p>Multiplica la matriz elevada a n por el vector inicial.</p>
+                    </div>
+
+                    <div class="theory-section example">
+                        <h4><i class="fas fa-lightbulb"></i> Ejemplo Práctico</h4>
+                        <ul class="theory-list">
+                            <li>📱 Producto: Smartphone</li>
+                            <li>💰 Precio: S/ 3,500</li>
+                            <li>👥 Demanda: 100 unidades</li>
+                            <li>📦 Costos: S/ 2,000</li>
+                            <li>📈 Variaciones: 2%, 1.5%, 1%</li>
+                            <li>⏰ Predicción: 1 semana (7 días)</li>
+                        </ul>
+                        <p class="example-result">
+                            <strong>Resultado:</strong><br>
+                            Precio futuro: S/ 4,020<br>
+                            Demanda futura: 111 unidades<br>
+                            Costos futuros: S/ 2,145
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="buttons-section">
+            <button type="button" id="predictBtn" class="btn btn-primary">
+                <i class="fas fa-rocket"></i> Realizar Predicción
+            </button>
+            <button type="button" id="clearBtn" class="btn btn-secondary">
+                <i class="fas fa-eraser"></i> Limpiar Campos
+            </button>
+            <button type="button" id="docBtn" class="btn btn-accent">
+                <i class="fas fa-book-open"></i> Ver Documentación
+            </button>
+        </section>
+
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>RESULTADOS DE LA PREDICCIÓN (Matriz 3×3)</h3>
+                </div>
+                <div class="panel-body">
+                    <!-- Mostrar Matriz A -->
+                    <div class="matrix-display">
+                        <h4><i class="fas fa-table"></i> Matriz de Transformación A</h4>
+                        <pre id="matrixA" class="matrix-output"></pre>
+                    </div>
+
+                    <!-- Mostrar Matriz A^n -->
+                    <div class="matrix-display">
+                        <h4><i class="fas fa-superscript"></i> Matriz A^n</h4>
+                        <pre id="matrixAn" class="matrix-output"></pre>
+                    </div>
+
+                    <!-- Tabla de Resultados -->
+                    <div class="results-table-container">
+                        <table class="results-table" id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Precio Actual</th>
+                                    <th>Demanda Actual</th>
+                                    <th>Costos Actuales</th>
+                                    <th>Variaciones</th>
+                                    <th>Tipo</th>
+                                    <th>Período</th>
+                                    <th>Precio Futuro</th>
+                                    <th>Demanda Futura</th>
+                                    <th>Costos Futuros</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Gráfico -->
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="docModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-graduation-cap"></i> Documentación - Matrices 3×3</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="doc-section">
+                    <h3>📐 ¿Por qué Matriz 3×3?</h3>
+                    <p>Una matriz 3×3 permite modelar múltiples factores simultáneamente:</p>
+                    <ul>
+                        <li><strong>Precio:</strong> Cómo evoluciona el precio base</li>
+                        <li><strong>Demanda:</strong> Cómo cambia la demanda del mercado</li>
+                        <li><strong>Costos:</strong> Cómo varían los costos de producción</li>
+                    </ul>
+                </div>
+                <div class="doc-section">
+                    <h3>🔢 Matriz Diagonal</h3>
+                    <p>Usamos una matriz diagonal para que cada factor se transforme independientemente:</p>
+                    <pre>
+A = [1.02    0      0  ]
+    [  0    1.015    0  ]
+    [  0      0    1.01 ]
+                    </pre>
+                    <p>Los ceros indican que no hay interacción entre factores.</p>
+                </div>
+                <div class="doc-section">
+                    <h3>⚡ Potencia de Matriz</h3>
+                    <p>Al elevar A a la n-ésima potencia:</p>
+                    <ul>
+                        <li>A² = A × A (2 períodos)</li>
+                        <li>A³ = A × A × A (3 períodos)</li>
+                        <li>Aⁿ = A multiplicada n veces</li>
+                    </ul>
+                </div>
+                <div class="doc-section">
+                    <h3>💡 Ventajas del Modelo 3×3</h3>
+                    <ul>
+                        <li>📊 Análisis más completo y realista</li>
+                        <li>🎯 Predicciones multi-dimensionales</li>
+                        <li>🔬 Modelado de sistemas complejos</li>
+                        <li>📈 Mejor comprensión de interrelaciones</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 Predictor de Precios | Transformaciones Lineales con Matrices 3×3</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

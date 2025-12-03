@@ -1,0 +1,273 @@
+
+
+PASO 3: Cuando haces clic en "Limpiar"
+El director hace limpieza:
+- Borra todo lo que escribiste en el formulario
+- Vuelve los valores a su estado inicial (variación = 2.0)
+- Oculta la tabla de resultados
+- Borra el gráfico
+- Muestra un mensaje: "Campos limpiados correctamente"
+
+
+PASO 4: Cuando haces clic en "Documentación"
+El director:
+- Abre una ventana grande en el centro de la pantalla
+- Esta ventana tiene toda la teoría matemática explicada
+- Bloquea el resto de la página (para que te concentres en leer)
+- Cuando cierras la ventana, todo vuelve a la normalidad
+
+
+PASO 5: Crear notificaciones
+Cuando necesita mostrar mensajes (éxito o error), el director:
+- Crea una cajita con el mensaje
+- La coloca en la esquina superior derecha
+- Le pone colores: verde si es éxito, rojo si es error
+- La anima para que entre deslizándose desde la derecha
+- Programa que desaparezca sola en 5 segundos
+- Cuando pasan los 5 segundos, la hace desaparecer con una animación
+
+
+PARTE 2: CÓMO SE COMUNICAN ENTRE SÍ
+====================================
+
+Ahora que conoces a cada miembro del equipo, veamos cómo trabajan juntos.
+
+
+EJEMPLO REAL PASO A PASO
+-------------------------
+
+Imagina que eres el usuario y escribes:
+- Nombre: "Laptop Gamer"
+- Precio: 5,000
+- Variación: 3%
+- Tipo: Semanal
+- Período: 1 mes
+
+Luego haces clic en "Realizar Predicción". Esto es lo que sucede por dentro:
+
+
+MOMENTO 1: EL CLIC
+------------------
+Tu dedo presiona el botón. El navegador detecta este clic y le avisa al
+director (InterfazUI): "¡Hey! Hicieron clic en el botón de predicción"
+
+El director responde: "OK, voy a ejecutar mi función realizarPrediccion()"
+
+
+MOMENTO 2: RECOLECCIÓN DE DATOS
+--------------------------------
+El director va al formulario y lee cada campo:
+
+Va al input de nombre y lee: "Laptop Gamer"
+Va al input de precio y lee: "5000"
+Va al input de variación y lee: "3"
+Mira qué radio button está marcado: "Semanal"
+Mira qué opción está seleccionada en el dropdown: "1 mes"
+
+Guarda todo esto en su memoria temporal como un paquete:
+{
+  nombre: "Laptop Gamer",
+  precio: "5000",
+  variacion: "3",
+  tipoVariacion: "semanal",
+  periodo: "1 mes"
+}
+
+
+MOMENTO 3: VALIDACIÓN
+---------------------
+El director llama al inspector: "Validador, revisa estos datos"
+
+El inspector examina:
+
+Revisa el nombre:
+"¿Está vacío? No. ¿Solo tiene espacios? No. OK, aprobado ✓"
+
+Revisa el precio:
+"¿Es un número? Sí. ¿Es mayor que 0? Sí, 5000 > 0. OK, aprobado ✓"
+Convierte el texto "5000" a número 5000
+
+Revisa la variación:
+"¿Es un número? Sí. OK, aprobado ✓"
+Convierte el texto "3" a número 3
+
+El inspector le responde al director: "Todo está correcto. Aquí están los
+datos limpios y convertidos a números"
+
+
+MOMENTO 4: CREACIÓN DEL PRODUCTO
+---------------------------------
+El director le dice al organizador: "Producto, crea un nuevo producto con
+estos datos"
+
+El organizador (Producto) recibe:
+- nombre: "Laptop Gamer"
+- precio: 5000
+- variacion: 3
+- tipoVariacion: "semanal"
+
+El organizador guarda todo esto en su libreta y luego llama al matemático:
+"TransformacionLineal, crea una matriz con variación del 3%"
+
+El matemático hace su trabajo:
+Calcula: 1 + (3 / 100) = 1.03
+Guarda este número: matriz = 1.03
+
+El matemático le responde al organizador: "Listo, mi matriz está creada"
+
+
+MOMENTO 5: PREDICCIÓN
+---------------------
+El director le pregunta al organizador: "¿Cuál será el precio en 1 mes?"
+
+El organizador empieza a coordinar:
+
+PASO A: Pregunta al calendario
+"CalculadoraPeriodos, si la variación es semanal y quiero saber para 1 mes,
+¿cuántas semanas son?"
+
+El calendario consulta su tabla:
+Tipo: semanal
+Período: 1 mes
+Resultado: 4 semanas
+
+El calendario responde: "Son 4 períodos"
+
+PASO B: Pregunta al matemático
+"TransformacionLineal, aplica tu transformación con precio 5000 y n=4"
+
+El matemático hace sus cálculos:
+Eleva su matriz a la potencia 4: 1.03^4 = 1.12550881
+Multiplica por el precio: 1.12550881 × 5000 = 5,627.54
+
+El matemático responde: "Matriz potencia = 1.12550881, Precio futuro = 5,627.54"
+
+PASO C: El organizador hace cálculos adicionales
+Calcula el cambio porcentual:
+(5,627.54 - 5,000) / 5,000 × 100 = 12.55%
+
+PASO D: El organizador empaqueta todo
+Crea un paquete con toda la información:
+{
+  nombre: "Laptop Gamer",
+  precioActual: 5000,
+  variacion: 3,
+  tipoVariacion: "semanal",
+  periodo: "1 mes",
+  n: 4,
+  matriz: 1.03,
+  matrizPotencia: 1.12550881,
+  precioFuturo: 5627.54,
+  cambioPorcentual: 12.55
+}
+
+El organizador le entrega este paquete al director: "Aquí está tu resultado"
+
+
+MOMENTO 6: MOSTRAR EN PANTALLA
+-------------------------------
+El director recibe el paquete y empieza a mostrarlo:
+
+PASO A: Formatear para la tabla
+Le pide al organizador: "Dame esto en formato bonito para mostrar"
+
+El organizador formatea:
+- nombre: "Laptop Gamer"
+- precioActual: "S/ 5000.00"
+- variacion: "+3.00%"
+- tipo: "Semanal"
+- periodo: "1 mes"
+- matriz: "A = [1.0300]"
+- matrizPotencia: "A^4.00 = [1.125509]"
+- precioFuturo: "S/ 5627.54"
+
+PASO B: Crear la fila en la tabla
+El director busca la tabla en el HTML (que estaba vacía).
+Crea una nueva fila (<tr>) con 8 celdas (<td>).
+En cada celda pone un dato.
+
+La tabla ahora se ve así:
+┌──────────────┬────────────┬──────────┬─────────┬────────┬────────────┬─────────────────┬──────────────┐
+│ Laptop Gamer │ S/ 5000.00 │ +3.00%   │ Semanal │ 1 mes  │ A=[1.0300] │ A^4=[1.125509]  │ S/ 5627.54   │
+└──────────────┴────────────┴──────────┴─────────┴────────┴────────────┴─────────────────┴──────────────┘
+
+PASO C: Hacer visible la sección de resultados
+Antes estaba oculta (display: none).
+El director la hace visible (display: block).
+Aparece con una animación suave desde abajo.
+
+
+MOMENTO 7: CREAR EL GRÁFICO
+---------------------------
+El director llama al artista: "Graficador, dibuja un gráfico con precio inicial
+5000 y precio final 5627.54 para el período '1 mes' y producto 'Laptop Gamer'"
+
+El artista:
+- Busca el canvas en la página
+- Si había un gráfico anterior, lo borra
+- Usa la librería Chart.js para dibujar
+- Crea dos barras: una de altura 5000 y otra de 5627.54
+- Las colorea: azul la primera, rosa la segunda
+- Dibuja una línea verde punteada conectándolas
+- Pone las etiquetas con los precios
+- Agrega el título: "Predicción de Precio: Laptop Gamer"
+- Configura animaciones para que las barras crezcan suavemente
+
+El gráfico aparece en pantalla con una animación elegante.
+
+
+MOMENTO 8: NOTIFICACIÓN DE ÉXITO
+---------------------------------
+El director crea una notificación:
+
+Prepara el mensaje:
+"📈 Predicción Completada
+Laptop Gamer
+Precio actual: S/ 5000.00
+Precio futuro: S/ 5627.54
+Cambio: +12.55%"
+
+
+PARTE 5: RESUMEN FINAL
+=======================
+
+FLUJO COMPLETO EN PALABRAS SIMPLES:
+
+1. Abres la página → El HTML se dibuja, los CSS la hacen bonita, el JavaScript
+   espera tus acciones
+
+2. Escribes datos en el formulario → El navegador los guarda en los inputs
+
+3. Haces clic en "Realizar Predicción" → El JavaScript detecta el clic
+
+4. InterfazUI (el director) toma el control y empieza a coordinar
+
+5. Validador revisa que los datos sean correctos → Si hay error, se detiene
+   y muestra un mensaje rojo
+
+6. Si todo está bien, crea un Producto con esos datos
+
+7. El Producto coordina con TransformacionLineal y CalculadoraPeriodos para
+   hacer los cálculos matemáticos
+
+8. Los cálculos se completan y se empaquetan en un resultado
+
+9. InterfazUI toma el resultado y lo muestra:
+   - Llena la tabla con los datos
+   - Le pide al Graficador que dibuje un gráfico
+   - Muestra una notificación verde de éxito
+   - Hace scroll para que veas todo
+
+10. Espera a que hagas la siguiente acción
+
+Todo esto sucede en menos de un segundo, pero por dentro hay todo un equipo
+trabajando coordinadamente para darte el resultado correcto de forma rápida
+y bonita.
+
+
+CONCLUSIÓN
+==========
+
+Este proyecto es como una máquina bien aceitada donde cada pieza tiene su
+función. Cuando todas las piezas trabajan juntas, el resultado es una aplicación
+web funcional que

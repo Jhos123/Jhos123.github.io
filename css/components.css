@@ -1,0 +1,833 @@
+/* 
+================================================================================
+ARCHIVO 3: css/components.css
+INSTRUCCIÓN: Crear archivo "components.css" dentro de la carpeta "css"
+================================================================================
+*/
+
+/* FORMULARIOS */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group label i {
+    color: var(--color-primary);
+}
+
+.form-input,
+.form-select {
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    background: var(--bg-panel-light);
+    color: var(--text-primary);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.form-input:focus,
+.form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+}
+
+.form-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.form-hint {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    font-style: italic;
+}
+
+/* RADIO BUTTONS */
+.radio-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.radio-label {
+    cursor: pointer;
+    flex: 1;
+    min-width: 120px;
+}
+
+.radio-label input[type="radio"] {
+    display: none;
+}
+
+.radio-custom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-panel-light);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+    border-color: var(--color-primary);
+    background: rgba(0, 217, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.radio-daily {
+    color: var(--color-primary);
+}
+
+.radio-weekly {
+    color: var(--color-secondary);
+}
+
+.radio-monthly {
+    color: var(--color-accent);
+}
+
+.radio-custom:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* TEORÍA */
+.theory-content {
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.theory-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.theory-content::-webkit-scrollbar-track {
+    background: var(--bg-panel-light);
+    border-radius: 4px;
+}
+
+.theory-content::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+}
+
+.theory-section {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--bg-panel-light);
+    border-radius: 8px;
+    border-left: 4px solid var(--color-primary);
+}
+
+.theory-section h4 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theory-section p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.formula {
+    background: var(--bg-dark);
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    text-align: center;
+    color: var(--color-accent);
+    margin: 0.75rem 0;
+    border: 1px solid var(--color-primary);
+}
+
+.theory-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.theory-list li {
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.theory-list li::before {
+    content: "▸ ";
+    color: var(--color-accent);
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+.example {
+    border-left-color: var(--color-accent);
+}
+
+.example-result {
+    background: var(--bg-dark);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+    border: 1px solid var(--color-accent);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.modal-content {
+    background: var(--bg-panel);
+    border-radius: 16px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.4s ease;
+}
+
+.modal-header {
+    background: var(--bg-panel-light);
+    padding: 1.5rem 2rem;
+    border-bottom: 2px solid var(--color-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.modal-close:hover {
+    background: var(--color-secondary);
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 2rem;
+    max-height: calc(90vh - 100px);
+    overflow-y: auto;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: var(--bg-panel-light);
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+}
+
+.doc-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-panel-light);
+    border-radius: 12px;
+    border-left: 4px solid var(--color-primary);
+}
+
+.doc-section h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+}
+
+.doc-section p {
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.doc-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.doc-section ul li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-secondary);
+}
+
+.doc-section ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .radio-group {
+        flex-direction: column;
+    }
+    
+    .radio-label {
+        width: 100%;
+    }
+    
+    .modal-content {
+        margin: 1rem;
+        max-height: 95vh;
+    }
+    
+    .modal-body {
+        padding: 1.5rem;
+    }
+}
+
+
+/* 
+================================================================================
+ARCHIVO 4: css/animations.css
+INSTRUCCIÓN: Crear archivo "animations.css" dentro de la carpeta "css"
+================================================================================
+*/
+
+/* ANIMACIONES GENERALES */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px var(--color-primary),
+                    0 0 10px var(--color-primary);
+    }
+    50% {
+        box-shadow: 0 0 10px var(--color-primary),
+                    0 0 20px var(--color-primary),
+                    0 0 30px var(--color-primary);
+    }
+}
+
+/* CLASES UTILITARIAS */
+.animate-fade-in {
+    animation: fadeIn 0.6s ease;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s ease;
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+.animate-bounce {
+    animation: bounce 1s infinite;
+}
+
+/* EFECTOS HOVER */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.hover-glow:hover {
+    animation: glow 1.5s infinite;
+}
+
+/* LOADING SPINNER */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: rotate 0.8s linear infinite;
+}
+
+/* TRANSICIONES SUAVES */
+.smooth-transition {
+    transition: all 0.3s ease;
+}
+
+/* GRADIENTE ANIMADO */
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animated-gradient {
+    background: linear-gradient(
+        270deg,
+        var(--color-primary),
+        var(--color-secondary),
+        var(--color-accent)
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 10s ease infinite;
+}
+/* 
+================================================================================
+ARCHIVO: css/additional-styles.css (AGREGAR AL FINAL DE components.css)
+DESCRIPCIÓN: Estilos adicionales para el formulario de matriz 3×3
+================================================================================
+*/
+
+/* ===========================
+   SECCIONES DEL FORMULARIO
+=========================== */
+.form-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(123, 241, 168, 0.3);
+}
+
+.form-section-title i {
+    color: var(--color-accent);
+    font-size: 1.3rem;
+}
+
+/* ===========================
+   FILAS DE FORMULARIO (3 COLUMNAS)
+=========================== */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive para tablets */
+@media (max-width: 992px) {
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Responsive para móviles */
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================
+   DISPLAY DE MATRICES
+=========================== */
+.matrix-display {
+    background: var(--bg-dark);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+}
+
+.matrix-display h4 {
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.matrix-display h4 i {
+    color: var(--color-accent);
+}
+
+.matrix-output {
+    background: var(--bg-panel-light);
+    padding: 1.5rem;
+    border-radius: 8px;
+    font-family: 'Courier New', Monaco, monospace;
+    font-size: 1rem;
+    color: var(--color-accent);
+    line-height: 1.8;
+    overflow-x: auto;
+    border: 1px solid rgba(123, 241, 168, 0.3);
+    white-space: pre;
+}
+
+.matrix-output::-webkit-scrollbar {
+    height: 6px;
+}
+
+.matrix-output::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+    border-radius: 3px;
+}
+
+.matrix-output::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 3px;
+}
+
+/* ===========================
+   MEJORAS VISUALES
+=========================== */
+
+/* Efecto glow en inputs al hacer focus */
+.form-input:focus,
+.form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.15),
+                0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+/* Animación para las matrices cuando aparecen */
+.matrix-display {
+    animation: matrixAppear 0.6s ease;
+}
+
+@keyframes matrixAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Efecto hover en los títulos de sección */
+.form-section-title:hover {
+    color: var(--color-primary);
+    transition: color 0.3s ease;
+}
+
+/* Espaciado mejorado para hints */
+.form-hint {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--color-accent);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* ===========================
+   TABLA DE RESULTADOS MEJORADA
+=========================== */
+.results-table th:nth-child(8),
+.results-table th:nth-child(9),
+.results-table th:nth-child(10) {
+    background: rgba(123, 241, 168, 0.2);
+    color: var(--color-accent);
+}
+
+.results-table td:nth-child(8),
+.results-table td:nth-child(9),
+.results-table td:nth-child(10) {
+    font-weight: 700;
+    color: var(--color-accent);
+    background: rgba(123, 241, 168, 0.05);
+}
+
+/* ===========================
+   RESPONSIVE ADICIONAL
+=========================== */
+@media (max-width: 768px) {
+    .matrix-output {
+        font-size: 0.85rem;
+        padding: 1rem;
+    }
+    
+    .form-section-title {
+        font-size: 1rem;
+    }
+    
+    .matrix-display {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .matrix-output {
+        font-size: 0.75rem;
+        padding: 0.75rem;
+    }
+}
+/* ===========================
+   AJUSTES FINALES DE ALTURA
+=========================== */
+.theory-content {
+    max-height: 700px; /* Aumentado de 600px */
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+/* Ajuste para que el primer título no tenga margen superior */
+.form-section-title:first-of-type {
+    margin-top: 0;
+}
+
+/* Espaciado mejorado para inputs */
+.form-input,
+.form-select {
+    padding: 1rem 1.25rem; /* Más padding */
+    font-size: 0.95rem;
+}
+
+/* Labels más destacados */
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+
+/* SECCIÓN DE TÍTULO DE FORMULARIO */
+.form-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 1.5rem 0 1rem 0;
+    padding: 0.75rem 1rem;
+    background: var(--bg-panel-light);
+    border-radius: 8px;
+    border-left: 4px solid var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* FILA DE FORMULARIO (3 COLUMNAS) */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 1024px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* DISPLAY DE MATRICES */
+.matrix-display {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: var(--bg-panel-light);
+    border-radius: 12px;
+    border-left: 4px solid var(--color-accent);
+}
+
+.matrix-display h4 {
+    font-size: 1.1rem;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.matrix-output {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    color: var(--color-primary);
+    background: var(--bg-dark);
+    padding: 1.5rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.8;
+    border: 1px solid var(--color-primary);
+}
+
+/* TABLA DE RESULTADOS MÁS ANCHA */
+.results-table th,
+.results-table td {
+    font-size: 0.85rem;
+    padding: 0.75rem 0.5rem;
+}
+
+/* SCROLL HORIZONTAL SUAVE */
+.results-table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.results-table-container::-webkit-scrollbar-track {
+    background: var(--bg-panel-light);
+    border-radius: 4px;
+}
+
+.results-table-container::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+}

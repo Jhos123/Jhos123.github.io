@@ -1,0 +1,193 @@
+================================================================================
+ARCHIVO: 04_ARQUITECTURA_CODIGO.txt
+================================================================================
+
+🏗️ ARQUITECTURA DEL CÓDIGO
+===========================
+
+PATRÓN DE DISEÑO
+----------------
+- Arquitectura Modular con ES6 Modules
+- Programación Orientada a Objetos (POO)
+- Separación de Responsabilidades (SoC)
+- Patrón MVC simplificado:
+  - Model: Producto, TransformacionLineal
+  - View: InterfazUI, Graficador
+  - Controller: InterfazUI (maneja eventos)
+
+
+MÓDULOS Y SUS RESPONSABILIDADES
+--------------------------------
+
+1. TransformacionLineal.js (MODEL - LÓGICA MATEMÁTICA)
+   Responsabilidad: Cálculos matemáticos de matrices
+   
+   Clase: TransformacionLineal
+   ├─> constructor(variacion)
+   ├─> _crearMatriz()           → Calcula A = 1 + r/100
+   ├─> elevarPotencia(n)        → Calcula A^n
+   ├─> aplicar(precio, n)       → Calcula P_futuro
+   └─> obtenerInfoMatriz()      → Info de la matriz
+   
+   Entrada: variacion (número)
+   Salida: matrizPotencia, precioFuturo
+
+2. CalculadoraPeriodos.js (HELPER - UTILIDADES)
+   Responsabilidad: Conversión de períodos
+   
+   Clase: CalculadoraPeriodos
+   ├─> CONVERSIONES (objeto estático)
+   ├─> obtenerN(tipo, periodo)         → Calcula n
+   └─> obtenerPeriodosDisponibles()    → Lista períodos
+   
+   Entrada: tipo variación, período
+   Salida: n (número de períodos)
+
+3. Producto.js (MODEL - ENTIDAD DE DATOS)
+   Responsabilidad: Representar un producto
+   
+   Clase: Producto
+   ├─> constructor(nombre, precio, variacion, tipo)
+   ├─> predecirPrecio(periodo)      → Orquesta el cálculo
+   └─> obtenerDatosTabla(resultado) → Formatea para UI
+   
+   Entrada: datos del producto
+   Salida: resultado completo de predicción
+
+4. Validador.js (HELPER - VALIDACIÓN)
+   Responsabilidad: Validar inputs del usuario
+   
+   Clase: Validador
+   ├─> validarNombre(nombre)           → Verifica no vacío
+   ├─> validarPrecio(precio)           → Verifica > 0
+   ├─> validarVariacion(variacion)     → Verifica número
+   └─> validarTodos(nombre, precio, variacion)
+   
+   Entrada: datos sin validar
+   Salida: datos validados o Error
+
+5. Graficador.js (VIEW - VISUALIZACIÓN)
+   Responsabilidad: Crear gráficos con Chart.js
+   
+   Clase: Graficador
+   ├─> constructor()
+   ├─> crearGrafico(precioInicial, precioFinal, periodo, nombre)
+   ├─> _agregarLineaTendencia()  (privado)
+   └─> destruir()
+   
+   Entrada: precios y metadatos
+   Salida: gráfico en canvas HTML
+
+6. InterfazUI.js (CONTROLLER + VIEW)
+   Responsabilidad: Manejo de UI y eventos
+   
+   Clase: InterfazUI
+   ├─> constructor()
+   ├─> inicializar()                → Conecta eventos
+   ├─> obtenerDatosFormulario()     → Lee inputs
+   ├─> realizarPrediccion()         → Orquesta todo
+   ├─> mostrarResultados()          → Actualiza tabla
+   ├─> mostrarMensajeExito()        → Notificación
+   ├─> mostrarError()               → Notificación error
+   ├─> mostrarNotificacion()        → Sistema notificaciones
+   ├─> limpiarCampos()              → Reset formulario
+   ├─> mostrarDocumentacion()       → Abre modal
+   └─> cerrarModal()                → Cierra modal
+   
+   Entrada: eventos del usuario
+   Salida: actualización de la interfaz
+
+7. main.js (ENTRY POINT - INICIALIZADOR)
+   Responsabilidad: Punto de entrada de la app
+   
+   └─> DOMContentLoaded event
+       └─> new InterfazUI()
+   
+   Inicia la aplicación cuando el DOM está listo
+
+
+FLUJO DE DATOS ENTRE MÓDULOS
+-----------------------------
+
+USER ACTION (Click "Predecir")
+       ↓
+InterfazUI.realizarPrediccion()
+       ↓
+InterfazUI.obtenerDatosFormulario()
+       ↓
+Validador.validarTodos()
+       ↓ (si válido)
+new Producto(datos)
+       ↓
+   Producto.constructor()
+       ↓
+   new TransformacionLineal(variacion)
+       ↓
+       TransformacionLineal._crearMatriz()
+       ↓
+Producto.predecirPrecio(periodo)
+       ↓
+   CalculadoraPeriodos.obtenerN()
+       ↓
+   TransformacionLineal.aplicar()
+       ↓
+       TransformacionLineal.elevarPotencia()
+       ↓
+   (retorna resultado)
+       ↓
+InterfazUI.mostrarResultados(resultado)
+       ↓
+   Producto.obtenerDatosTabla()
+       ↓
+   (actualiza DOM)
+       ↓
+Graficador.crearGrafico()
+       ↓
+InterfazUI.mostrarMensajeExito()
+       ↓
+USER VE RESULTADOS
+
+
+DEPENDENCIAS ENTRE MÓDULOS
+---------------------------
+
+main.js
+  └─> InterfazUI.js
+       ├─> Producto.js
+       │    ├─> TransformacionLineal.js
+       │    └─> CalculadoraPeriodos.js
+       ├─> Validador.js
+       └─> Graficador.js
+
+Gráfico de dependencias:
+- main.js depende de InterfazUI
+- InterfazUI depende de Producto, Validador, Graficador
+- Producto depende de TransformacionLineal, CalculadoraPeriodos
+- TransformacionLineal, CalculadoraPeriodos, Validador, Graficador son independientes
+
+
+PRINCIPIOS DE DISEÑO APLICADOS
+-------------------------------
+
+1. SINGLE RESPONSIBILITY PRINCIPLE (SRP)
+   Cada clase tiene UNA responsabilidad:
+   • TransformacionLineal → solo cálculos matriciales
+   • Validador → solo validación
+   • Graficador → solo gráficos
+
+2. OPEN/CLOSED PRINCIPLE
+   Clases abiertas para extensión, cerradas para modificación.
+   Ejemplo: Graficador puede extenderse para otros tipos de gráficos.
+
+3. DEPENDENCY INVERSION
+   InterfazUI depende de abstracciones (clases), no implementaciones concretas.
+
+4. DRY (Don't Repeat Yourself)
+   Código reutilizable en clases y métodos.
+   Ejemplo: mostrarNotificacion() se usa para éxito y error.
+
+5. KISS (Keep It Simple, Stupid)
+   Código simple y legible.
+   Métodos pequeños con nombres descriptivos.
+
+================================================================================

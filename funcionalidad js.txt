@@ -1,0 +1,240 @@
+
+
+🎓 GUÍA COMPLETA: CÓMO FUNCIONA EL PREDICTOR DE PRECIOS
+========================================================
+Explicación Simple para Personas sin Experiencia en Programación
+================================================================
+
+
+INTRODUCCIÓN: ¿QUÉ ES ESTE PROYECTO?
+=====================================
+
+Imagina que tienes una calculadora muy especial que puede predecir cuánto va a
+costar un producto en el futuro. Por ejemplo, si hoy un iPhone cuesta 3,500
+soles y cada día sube 2%, ¿cuánto costará en una semana?
+
+Este proyecto es como esa calculadora, pero en una página web. La persona entra
+a la página, escribe los datos del producto (nombre, precio actual, cuánto sube
+o baja), y la computadora hace los cálculos automáticamente usando matemáticas
+de álgebra lineal.
+
+
+MAIN.JS - EL JEFE DEL EQUIPO
+-----------------------------
+
+Este archivo es muy pequeño pero muy importante. Es como el jefe que inicia
+todo cuando llegas a la oficina.
+
+Cuando abres la página web en tu navegador, este archivo le dice a la computadora:
+"Espera a que toda la página esté lista. Cuando esté lista, inicia el programa."
+
+Es como cuando llegas al trabajo y el jefe dice: "Buenos días equipo, empecemos
+a trabajar". Sin este archivo, nada funcionaría.
+
+
+TRANSFORMACIONLINEAL.JS - EL MATEMÁTICO
+---------------------------------------
+
+Este archivo es como tener un matemático experto en tu equipo. Su único trabajo
+es hacer cálculos matemáticos complicados.
+
+Imagina que le dices al matemático: "Oye, si algo sube 2% cada día, ¿cuánto
+habrá subido en 7 días?"
+
+El matemático hace lo siguiente:
+
+PASO 1: Recibe el dato (2%)
+El matemático anota en su cuaderno: "Variación = 2%"
+
+PASO 2: Crea una "matriz" (que es solo un número especial)
+Hace este cálculo: 1 + (2 dividido entre 100) = 1.02
+Este número 1.02 significa "cada día multiplico por 1.02"
+
+PASO 3: Eleva ese número a una potencia
+Si le preguntas por 7 días, hace: 1.02 × 1.02 × 1.02 × 1.02 × 1.02 × 1.02 × 1.02
+Esto da: 1.14869
+
+PASO 4: Multiplica por el precio
+Si el precio actual es 3,500, hace: 1.14869 × 3,500 = 4,020.42
+
+Luego te devuelve la respuesta: "El precio en 7 días será 4,020.42"
+
+
+CALCULADORAPERIODOS.JS - EL CALENDARIO
+--------------------------------------
+
+Este archivo es como una persona que es experta en calendarios y fechas.
+
+Imagina que le preguntas: "Si la variación es diaria y quiero saber el precio
+en 1 semana, ¿cuántos días son?"
+
+Esta persona consulta su tabla de conversiones y te dice: "1 semana son 7 días".
+
+También puede responder cosas como:
+- "1 mes son aproximadamente 30 días"
+- "Si la variación es semanal y preguntas por 1 mes, son 4 semanas"
+- "Si la variación es mensual y preguntas por 1 año, son 12 meses"
+
+Es como tener un calendario muy inteligente que hace conversiones automáticamente.
+
+
+PRODUCTO.JS - EL ORGANIZADOR
+-----------------------------
+
+Este archivo es como el organizador del equipo. Conoce al matemático y al del
+calendario, y los coordina para que trabajen juntos.
+
+Cuando le das información de un producto, él:
+
+PASO 1: Guarda toda la información
+Anota en su libreta: "Producto: iPhone 15 Pro, Precio: 3,500, Variación: 2%,
+Tipo: Diaria"
+
+PASO 2: Llama al matemático
+Le dice: "Oye matemático, crea una matriz con esta variación del 2%"
+El matemático hace su trabajo y guarda la matriz.
+
+PASO 3: Cuando le preguntas por una predicción:
+Le pregunta al del calendario: "¿Cuántos períodos son 1 semana con variación diaria?"
+El calendario responde: "7 días"
+
+Luego le dice al matemático: "Aplica la transformación con n=7 y precio 3,500"
+El matemático hace los cálculos y responde: "4,020.42"
+
+PASO 4: Calcula cosas adicionales
+Él mismo calcula cuánto subió en porcentaje:
+(4,020.42 - 3,500) dividido entre 3,500, multiplicado por 100 = 14.87%
+
+PASO 5: Organiza todo en un paquete bonito
+Prepara toda la información ordenada:
+- Nombre del producto
+- Precio actual
+- Precio futuro
+- Cuánto cambió
+- Todos los datos del cálculo
+
+Y te entrega este paquete completo.
+
+
+VALIDADOR.JS - EL INSPECTOR DE CALIDAD
+--------------------------------------
+
+Este archivo es como el inspector de calidad de una fábrica. Su trabajo es
+revisar que todo lo que entra sea correcto.
+
+Imagina que la persona escribe en la página web. El inspector revisa:
+
+¿El nombre del producto está vacío?
+- Si está vacío: "¡ALTO! No puedes dejar el nombre vacío"
+- Si tiene algo escrito: "OK, continúa"
+
+¿El precio es un número válido?
+- Si escribieron "abc": "¡ERROR! El precio debe ser un número"
+- Si escribieron -100: "¡ERROR! El precio no puede ser negativo"
+- Si escribieron 3500: "OK, continúa"
+
+¿La variación es un número?
+- Si escribieron "mucho": "¡ERROR! La variación debe ser un número"
+- Si escribieron 2: "OK, continúa"
+
+Si algo está mal, el inspector NO permite que continúe el proceso. Muestra un
+mensaje de error en pantalla y se detiene. Es como un guardia de seguridad que
+no te deja entrar si no tienes tu identificación correcta.
+
+
+GRAFICADOR.JS - EL ARTISTA
+--------------------------
+
+Este archivo es como un artista que dibuja gráficos en un lienzo.
+
+Recibe información: "Dibuja un gráfico con precio actual 3,500 y precio futuro
+4,020.42"
+
+El artista:
+
+PASO 1: Prepara su lienzo
+Busca el espacio en la página web donde debe dibujar (el canvas).
+
+PASO 2: Si había un dibujo anterior, lo borra
+Es como borrar el pizarrón antes de escribir algo nuevo.
+
+PASO 3: Dibuja dos barras verticales
+- Una barra azul de altura 3,500 (precio actual)
+- Una barra rosa de altura 4,020.42 (precio futuro)
+
+PASO 4: Dibuja una línea verde punteada
+Conecta las dos barras para mostrar la tendencia.
+
+PASO 5: Pone etiquetas
+Escribe "S/ 3,500.00" arriba de la primera barra.
+Escribe "S/ 4,020.42" arriba de la segunda barra.
+
+PASO 6: Agrega detalles bonitos
+- Colores que brillan
+- Sombras
+- Título del gráfico
+- Leyenda explicativa
+
+El resultado es un gráfico bonito y fácil de entender que muestra visualmente
+cómo cambió el precio.
+
+
+INTERFAZUI.JS - EL DIRECTOR DE ORQUESTA
+---------------------------------------
+
+Este es el archivo más grande e importante. Es como el director de una orquesta
+que coordina a todos los músicos.
+
+Cuando abres la página web, este director:
+
+PASO 1: Conexión de botones
+Conecta todos los botones a acciones:
+- Botón "Realizar Predicción" → cuando lo presionas, llama a una función
+- Botón "Limpiar" → cuando lo presionas, borra todo
+- Botón "Documentación" → cuando lo presionas, abre una ventana
+
+Es como conectar cables. Cada botón está conectado a una acción específica.
+
+PASO 2: Cuando haces clic en "Realizar Predicción"
+El director empieza a coordinar a todo el equipo:
+
+a) Lee lo que escribiste en el formulario
+   Va casilla por casilla: nombre, precio, variación, tipo, período.
+   Guarda todo esto temporalmente en su memoria.
+
+b) Llama al inspector de calidad
+   "Oye validador, revisa estos datos"
+   El validador revisa todo y dice OK o ERROR.
+
+c) Si hay error:
+   Muestra una ventanita roja en la esquina que dice "Error: El precio debe
+   ser mayor a 0" o el mensaje correspondiente.
+   Se detiene aquí. No continúa con nada más.
+
+d) Si todo está OK:
+   Llama al organizador: "Producto, crea un nuevo producto con estos datos"
+   El organizador hace su trabajo (que ya explicamos antes).
+
+e) Pide la predicción:
+   "Producto, dime el precio futuro para 1 semana"
+   El organizador coordina con el matemático y el calendario, y devuelve el
+   resultado completo.
+
+f) Muestra los resultados en la tabla:
+   Toma el resultado y lo pone en la tabla HTML.
+   Es como llenar una tabla de Excel, pero en la página web.
+   Cada dato va en su columna correspondiente.
+
+g) Llama al artista:
+   "Graficador, dibuja un gráfico con estos datos"
+   El artista hace su trabajo y dibuja el gráfico.
+
+h) Muestra un mensaje de éxito:
+   Aparece una ventanita verde en la esquina que dice:
+   "Predicción completada: iPhone 15 Pro, Precio futuro: S/ 4,020.42"
+   Esta ventana se desaparece sola después de 5 segundos.
+
+i) Hace scroll automático:
+   Mueve la página hacia abajo suavemente para que veas los resultados.
+   Es como cuando lees un libro y pasas a la siguiente página.
+

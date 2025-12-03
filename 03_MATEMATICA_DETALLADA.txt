@@ -1,0 +1,164 @@
+================================================================================
+ARCHIVO: MATEMATICA_MATRIZ_3x3.txt
+📐 MATEMÁTICA DETRÁS DEL SISTEMA - MODELO MATRIZ 3×3
+CONCEPTOS FUNDAMENTALES
+
+TRANSFORMACIONES LINEALES EN 3 DIMENSIONES
+Definición: Una transformación lineal T: R³ → R³ es una función que cumple:
+• T(u + v) = T(u) + T(v)  [Preserva suma]
+• T(c × u) = c × T(u)     [Preserva multiplicación escalar]
+En este proyecto: T(v) = A × v
+donde:
+• A = matriz de transformación 3×3
+• v = vector de estado [precio, demanda, costos]ᵀ
+VECTOR DE ESTADO (3 DIMENSIONES)
+v = │ precio   │
+│ demanda  │
+│ costos   │
+Representa el estado actual del producto en 3 variables:
+• Precio de venta al cliente (S/)
+• Demanda del mercado (unidades/período)
+• Costo de producción/compra (S/)
+Ejemplo:
+v = │ 3500 │  ← Precio de venta: S/ 3,500
+│  100 │  ← Demanda: 100 unidades/mes
+│ 2000 │  ← Costo: S/ 2,000
+MATRIZ DE TRANSFORMACIÓN DIAGONAL 3×3
+A = │ 1+r₁    0      0   │
+│   0   1+r₂     0   │
+│   0     0    1+r₃  │
+donde:
+• r₁ = variación porcentual del precio (%)
+• r₂ = variación porcentual de la demanda (%)
+• r₃ = variación porcentual de los costos (%)
+¿Por qué diagonal?
+• Los ceros indican que NO hay interacción entre variables
+• Cada factor evoluciona INDEPENDIENTEMENTE
+• Simplifica los cálculos (la potencia es fácil)
+POTENCIA DE MATRIZ DIAGONAL
+Si A es diagonal, entonces A^n también es diagonal:
+A^n = │ (1+r₁)ⁿ     0         0      │
+│    0     (1+r₂)ⁿ      0      │
+│    0        0      (1+r₃)ⁿ   │
+Esto permite calcular cada variable por separado.
+FÓRMULA FINAL DE PREDICCIÓN
+v_futuro = A^n × v_actual
+Expandido:
+│ precio_f  │   │ (1+r₁)ⁿ     0         0      │   │ precio_a  │
+│ demanda_f │ = │    0     (1+r₂)ⁿ      0      │ × │ demanda_a │
+│ costos_f  │   │    0        0      (1+r₃)ⁿ   │   │ costos_a  │
+
+EJEMPLO NUMÉRICO COMPLETO
+DATOS DE ENTRADA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Producto:           iPhone 15 Pro
+💰 Precio de venta:    S/ 3,500
+👥 Demanda mensual:    100 unidades
+📦 Costo unitario:     S/ 2,000
+📈 Variación precio:   +2.0% diaria
+📊 Variación demanda:  +1.5% diaria
+📉 Variación costos:   +1.0% diaria
+⏰ Predicción:         1 semana (7 días)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASO 1: Construir el vector actual
+v_actual = │ 3500 │
+│  100 │
+│ 2000 │
+PASO 2: Calcular la matriz A
+r₁ = 2.0%  → 1 + (2.0/100) = 1.02
+r₂ = 1.5%  → 1 + (1.5/100) = 1.015
+r₃ = 1.0%  → 1 + (1.0/100) = 1.01
+A = │ 1.02    0      0   │
+│  0    1.015    0   │
+│  0      0    1.01  │
+PASO 3: Determinar n (número de períodos)
+Tipo de variación: diaria
+Período de predicción: 1 semana
+1 semana = 7 días → n = 7
+PASO 4: Calcular A^n (componente por componente)
+A^7 = │ 1.02⁷     0        0     │
+│   0    1.015⁷     0     │
+│   0       0     1.01⁷   │
+Cálculos:
+• 1.02⁷  = 1.14869 (precio)
+• 1.015⁷ = 1.10984 (demanda)
+• 1.01⁷  = 1.07214 (costos)
+A^7 = │ 1.14869    0        0      │
+│   0     1.10984     0      │
+│   0        0     1.07214   │
+PASO 5: Aplicar la transformación
+v_futuro = A^7 × v_actual
+│ precio_f  │   │ 1.14869    0        0      │   │ 3500 │
+│ demanda_f │ = │   0     1.10984     0      │ × │  100 │
+│ costos_f  │   │   0        0     1.07214   │   │ 2000 │
+Multiplicación:
+precio_f  = 1.14869 × 3500 = 4,020.42
+demanda_f = 1.10984 × 100  = 110.98 ≈ 111
+costos_f  = 1.07214 × 2000 = 2,144.28
+PASO 6: Calcular cambios porcentuales
+• Δ_precio  = ((4020.42 - 3500) / 3500) × 100 = +14.87%
+• Δ_demanda = ((111 - 100) / 100) × 100 = +11.00%
+• Δ_costos  = ((2144.28 - 2000) / 2000) × 100 = +7.21%
+RESULTADO FINAL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+┌─────────────────┬──────────┬──────────┬──────────┐
+│    Variable     │  Actual  │  Futuro  │  Cambio  │
+├─────────────────┼──────────┼──────────┼──────────┤
+│ Precio (S/)     │  3,500   │  4,020   │ +14.87%  │
+│ Demanda (unid.) │    100   │    111   │ +11.00%  │
+│ Costos (S/)     │  2,000   │  2,144   │  +7.21%  │
+└─────────────────┴──────────┴──────────┴──────────┘
+💡 ANÁLISIS:
+• Ganancia actual:  S/ 1,500 por unidad
+• Ganancia futura:  S/ 1,876 por unidad
+• Margen actual:    42.86%
+• Margen futuro:    46.67%
+✅ Negocio rentable: el precio crece más rápido que los costos
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TABLA DE CONVERSIÓN DE PERÍODOS
+VARIACIÓN DIARIA:
+1 día    → n = 1
+1 semana → n = 7
+1 mes    → n = 30
+3 meses  → n = 90
+6 meses  → n = 180
+1 año    → n = 365
+VARIACIÓN SEMANAL:
+1 día    → n = 0.14  (≈ 1/7)
+1 semana → n = 1
+1 mes    → n = 4
+3 meses  → n = 12
+6 meses  → n = 26
+1 año    → n = 52
+VARIACIÓN MENSUAL:
+1 día    → n = 0.033 (≈ 1/30)
+1 semana → n = 0.25  (≈ 1/4)
+1 mes    → n = 1
+3 meses  → n = 3
+6 meses  → n = 6
+1 año
+
+APLICACIONES EN EL MUNDO REAL
+------------------------------
+
+1. FINANZAS
+   • Cálculo de interés compuesto
+   • Proyección de inversiones
+   • Análisis de bonos y depósitos
+
+2. ECONOMÍA
+   • Predicción de inflación
+   • Proyecciones de PIB
+   • Modelos de crecimiento económico
+
+3. COMERCIO
+   • Pronóstico de precios de productos
+   • Gestión de inventarios
+   • Estrategias de pricing dinámico
+
+4. TECNOLOGÍA
+   • Predicción de costos de hardware
+   • Análisis de tendencias de mercado
+   • Forecasting de ventas
+
+================================================================================

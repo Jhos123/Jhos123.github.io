@@ -1,0 +1,139 @@
+🎓 1. Arquitectura — Materiales de construcción
+
+Nombre del producto: Cemento Portland 42.5kg
+Precio cliente (S/): 32
+Demanda actual: 1800
+Costos de producción (S/): 22
+
+Variación Precio (%): 1.5
+Variación Demanda (%): 2.0
+Variación Costos (%): 1.0
+
+Tipo: Semanal
+Periodo: 3 semanas
+
+🎓 2. Enfermería — Insumos hospitalarios
+
+Nombre del producto: Guantes quirúrgicos
+Precio cliente (S/): 0.80
+Demanda actual: 6000
+Costos de producción (S/): 0.40
+
+Variación Precio (%): 0.5
+Variación Demanda (%): 3.0
+Variación Costos (%): 1.0
+
+Tipo: Diaria
+Periodo: 10 días
+
+🎓 3. Derecho — Costos de trámites o servicios legales
+
+Nombre del producto: Servicio de Legalización de Documentos
+Precio cliente (S/): 45
+Demanda actual: 120
+Costos de producción (S/): 20
+
+Variación Precio (%): 1.0
+Variación Demanda (%): 0.8
+Variación Costos (%): 0.6
+
+Tipo: Mensual
+Periodo: 2 meses
+
+🎓 4. Psicología — Talleres y consultas
+
+Nombre del producto: Sesión de Psicoterapia
+Precio cliente (S/): 80
+Demanda actual: 85
+Costos de producción (S/): 25
+
+Variación Precio (%): 0.7
+Variación Demanda (%): 1.2
+Variación Costos (%): 0.5
+
+Tipo: Semanal
+Periodo: 5 semanas
+
+🎓 5. Gastronomía — Producto para restaurante
+
+Nombre del producto: Plato "Lomo Saltado"
+Precio cliente (S/): 28
+Demanda actual: 300
+Costos de producción (S/): 14
+
+Variación Precio (%): 0.4
+Variación Demanda (%): 2.5
+Variación Costos (%): 1.1
+
+Tipo: Diaria
+Periodo: 7 días
+
+🎓 6. Turismo — Servicios turísticos
+
+Nombre del producto: Tour Full Day Paracas
+Precio cliente (S/): 120
+Demanda actual: 150
+Costos de producción (S/): 80
+
+Variación Precio (%): 1.3
+Variación Demanda (%): 3.2
+Variación Costos (%): 0.9
+
+Tipo: Semanal
+Periodo: 4 semanas
+
+🎓 7. Diseño Gráfico — Servicios de diseño
+
+Nombre del producto: Diseño de Logo Empresarial
+Precio cliente (S/): 180
+Demanda actual: 40
+Costos de producción (S/): 25
+
+Variación Precio (%): 1.0
+Variación Demanda (%): 1.8
+Variación Costos (%): 0.5
+
+Tipo: Mensual
+Periodo: 3 meses
+
+🎓 8. Ingeniería Ambiental — Tratamiento de agua
+
+Nombre del producto: Filtro doméstico ecológico
+Precio cliente (S/): 220
+Demanda actual: 90
+Costos de producción (S/): 140
+
+Variación Precio (%): 1.1
+Variación Demanda (%): 2.4
+Variación Costos (%): 1.3
+
+Tipo: Diaria
+Periodo: 12 días
+
+🎓 9. Educación — Cursos y talleres
+
+Nombre del producto: Curso de Matemática Online
+Precio cliente (S/): 40
+Demanda actual: 600
+Costos de producción (S/): 10
+
+Variación Precio (%): 0.6
+Variación Demanda (%): 3.0
+Variación Costos (%): 0.8
+
+Tipo: Semanal
+Periodo: 6 semanas
+
+🎓 10. Ingeniería Agrónoma — Fertilizante
+
+Nombre del producto: Fertilizante NPK 40kg
+Precio cliente (S/): 95
+Demanda actual: 420
+Costos de producción (S/): 65
+
+Variación Precio (%): 2.5
+Variación Demanda (%): 1.7
+Variación Costos (%): 2.0
+
+Tipo: Mensual
+Periodo: 2 mese

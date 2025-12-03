@@ -1,0 +1,175 @@
+================================================================================
+ARCHIVO: 02_FLUJO_DE_EJECUCION.txt
+================================================================================
+
+🚀 FLUJO COMPLETO DE EJECUCIÓN DEL SISTEMA
+==========================================
+
+FASE 1: CARGA INICIAL (0-2 segundos)
+-------------------------------------
+
+1. CARGA DEL HTML
+   └─> Navegador lee index.html
+   └─> Renderiza estructura DOM
+   └─> Header, formulario, paneles, botones
+   └─> Sección de resultados (oculta inicialmente)
+
+2. APLICACIÓN DE ESTILOS CSS
+   └─> styles.css → Estilos base y layout
+   └─> components.css → Formularios, modales, tablas
+   └─> animations.css → Efectos y transiciones
+   
+   Resultado visual:
+   • Fondo oscuro (#0f0f1e)
+   • Colores neón (azul, rosa, verde)
+   • Animaciones de entrada (fadeIn, slideDown)
+
+3. EJECUCIÓN DE JAVASCRIPT
+   └─> main.js se ejecuta cuando DOM está listo
+   └─> new InterfazUI() crea la aplicación
+   └─> inicializar() conecta eventos a botones
+   
+   Event Listeners configurados:
+   • Click en "Realizar Predicción" → realizarPrediccion()
+   • Click en "Limpiar" → limpiarCampos()
+   • Click en "Documentación" → mostrarDocumentacion()
+   • Enter en formulario → realizarPrediccion()
+
+
+FASE 2: INTERACCIÓN DEL USUARIO
+--------------------------------
+
+USUARIO COMPLETA EL FORMULARIO:
+   ├─> Nombre: "iPhone 15 Pro"
+   ├─> Precio: 3500
+   ├─> Variación: 2%
+   ├─> Tipo: Diaria (radio button)
+   └─> Período: 1 semana (select)
+
+Los valores quedan almacenados en los inputs del HTML.
+
+
+FASE 3: PROCESAMIENTO DE LA PREDICCIÓN
+---------------------------------------
+
+PASO 1: OBTENER DATOS
+   obtenerDatosFormulario() lee los valores:
+   {
+       nombre: "iPhone 15 Pro",
+       precio: "3500",
+       variacion: "2",
+       tipoVariacion: "diaria",
+       periodo: "1 semana"
+   }
+
+PASO 2: VALIDACIÓN
+   Validador.validarTodos() verifica:
+   ✓ Nombre no vacío
+   ✓ Precio es número positivo
+   ✓ Variación es número válido
+   
+   Si hay error → Lanza excepción → Muestra notificación roja
+   Si OK → Continúa al siguiente paso
+
+PASO 3: CREACIÓN DEL PRODUCTO
+   new Producto(nombre, precio, variacion, tipo)
+   
+   Dentro del constructor:
+   └─> Guarda los datos
+   └─> new TransformacionLineal(2) crea la matriz
+       └─> _crearMatriz() calcula: A = 1 + (2/100) = 1.02
+
+PASO 4: CÁLCULO DE LA PREDICCIÓN
+   producto.predecirPrecio("1 semana")
+   
+   4.1: Calcular número de períodos
+        CalculadoraPeriodos.obtenerN("diaria", "1 semana")
+        → n = 7 (1 semana = 7 días)
+   
+   4.2: Aplicar transformación
+        transformacion.aplicar(3500, 7)
+        
+        4.2.1: Elevar matriz a potencia n
+               elevarPotencia(7)
+               → matrizPotencia = 1.02^7 = 1.14869
+        
+        4.2.2: Multiplicar por precio
+               precioFuturo = 1.14869 × 3500 = 4020.42
+   
+   4.3: Calcular cambio porcentual
+        cambioPorcentual = ((4020.42 - 3500) / 3500) × 100
+        → 14.87%
+
+   RESULTADO COMPLETO:
+   {
+       nombre: "iPhone 15 Pro",
+       precioActual: 3500,
+       variacion: 2,
+       tipoVariacion: "diaria",
+       periodo: "1 semana",
+       n: 7,
+       matriz: 1.02,
+       matrizPotencia: 1.14869,
+       precioFuturo: 4020.42,
+       cambioPorcentual: 14.87
+   }
+
+PASO 5: VISUALIZACIÓN DE RESULTADOS
+   5.1: mostrarResultados()
+        └─> Muestra sección oculta
+        └─> Formatea datos con obtenerDatosTabla()
+        └─> Crea fila HTML con datos
+        └─> Inserta en tabla
+        
+   5.2: graficador.crearGrafico()
+        └─> Destruye gráfico anterior si existe
+        └─> Crea nuevo Chart.js
+        └─> Configura barras y línea de tendencia
+        └─> Dibuja en canvas
+   
+   5.3: mostrarMensajeExito()
+        └─> Crea notificación verde
+        └─> Muestra en esquina superior derecha
+        └─> Se auto-destruye en 5 segundos
+
+PASO 6: SCROLL AUTOMÁTICO
+   scrollIntoView() lleva suavemente a la sección de resultados
+
+
+DIAGRAMA DE FLUJO SIMPLIFICADO
+-------------------------------
+
+INICIO
+  ↓
+Usuario abre index.html
+  ↓
+[DOM cargado]
+  ↓
+InterfazUI.inicializar()
+  ↓
+Usuario llena formulario
+  ↓
+Click en "Realizar Predicción"
+  ↓
+obtenerDatosFormulario()
+  ↓
+Validador.validarTodos() ──→ Error? → Muestra notificación roja
+  ↓ OK
+new Producto()
+  ↓
+new TransformacionLineal() → matriz = 1.02
+  ↓
+predecirPrecio()
+  ├─> n = 7
+  ├─> matrizPotencia = 1.14869
+  └─> precioFuturo = 4020.42
+  ↓
+mostrarResultados() → Actualiza HTML
+  ↓
+crearGrafico() → Dibuja con Chart.js
+  ↓
+mostrarMensajeExito() → Notificación verde
+  ↓
+FIN - Usuario ve resultados
+
+================================================================================
